@@ -28,7 +28,7 @@ type AlarmDescriber interface {
 }
 
 type AlertSender interface {
-	PostAlerts(*alert.PostAlertsParams) (*alert.PostAlertsOK, error)
+	PostAlerts(*alert.PostAlertsParams, ...alert.ClientOption) (*alert.PostAlertsOK, error)
 }
 
 type Clock func() time.Time
@@ -159,7 +159,7 @@ func AlarmToPostableAlert(alarm *Alarm, alarmDescriber AlarmDescriber, account A
 	return &alert, nil
 }
 
-func AlertmanagerClient() (*alertmanager.Alertmanager, error) {
+func AlertmanagerClient() (*alertmanager.AlertmanagerAPI, error) {
 	var alertManagerHost = os.Getenv("ALERTMANAGER_HOST")
 	var alertManagerBasePath = os.Getenv("ALERTMANAGER_BASE_PATH")
 
