@@ -56,7 +56,7 @@ func TestProcessAlarmFromEventBridge(t *testing.T) {
 				}
 			},
 			alertSender: func(t *testing.T) AlertSender {
-				return mockAlertSender(func(params *alert.PostAlertsParams) (*alert.PostAlertsOK, error) {
+				return mockAlertSender(func(params *alert.PostAlertsParams, opts ...alert.ClientOption) (*alert.PostAlertsOK, error) {
 					t.Helper()
 
 					assert.Equalf(t, models.PostableAlert{
@@ -168,7 +168,7 @@ func TestProcessAlarmFromEventBridge(t *testing.T) {
 				}
 			},
 			alertSender: func(t *testing.T) AlertSender {
-				return mockAlertSender(func(params *alert.PostAlertsParams) (*alert.PostAlertsOK, error) {
+				return mockAlertSender(func(params *alert.PostAlertsParams, opts ...alert.ClientOption) (*alert.PostAlertsOK, error) {
 					t.Helper()
 
 					t.Fatal("No alerts should be sent")

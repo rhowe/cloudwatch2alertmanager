@@ -53,9 +53,9 @@ func AccountDescriberWithAlias(t *testing.T, alias string) AccountDescriber {
 	)
 }
 
-type mockAlertSender func(*alert.PostAlertsParams) (*alert.PostAlertsOK, error)
+type mockAlertSender func(*alert.PostAlertsParams, ...alert.ClientOption) (*alert.PostAlertsOK, error)
 
-func (m mockAlertSender) PostAlerts(params *alert.PostAlertsParams) (*alert.PostAlertsOK, error) {
+func (m mockAlertSender) PostAlerts(params *alert.PostAlertsParams, opts ...alert.ClientOption) (*alert.PostAlertsOK, error) {
 	return m(params)
 }
 
