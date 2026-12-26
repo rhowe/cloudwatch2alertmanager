@@ -149,10 +149,11 @@ func AlarmToPostableAlert(alarm *Alarm, alarmDescriber AlarmDescriber, account A
 		},
 	}
 
-	if alarm.StateValue == cloudwatchtypes.StateValueAlarm {
+	switch stateValue := alarm.StateValue; stateValue {
+	case cloudwatchtypes.StateValueAlarm:
 		alert.StartsAt = strfmt.DateTime(*alarm.StateUpdatedTimestamp)
 		alert.EndsAt = strfmt.DateTime(clock().Add(time.Minute * 5))
-	} else if alarm.StateValue == cloudwatchtypes.StateValueOk {
+	case cloudwatchtypes.StateValueOk:
 		alert.EndsAt = strfmt.DateTime(*alarm.StateUpdatedTimestamp)
 	}
 
