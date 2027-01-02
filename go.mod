@@ -9,7 +9,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/cloudwatch v1.7.1
 	github.com/aws/aws-sdk-go-v2/service/iam v1.8.1
 	github.com/go-openapi/runtime v0.36.0
-	github.com/go-openapi/strfmt v0.28.2
+	github.com/go-openapi/strfmt v0.29.0
 	github.com/prometheus/alertmanager v0.35.1
 	github.com/stretchr/testify v1.12.1
 )
